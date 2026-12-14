@@ -7,9 +7,9 @@ This shows it, in ~150 lines of JAX.
 
 Two functions, one written as an associative memory and one as an attention
 layer, given identical inputs. The max difference in float64 is `4e-16`, the
-last bit. `test_hopfield.py` asserts it on every push.
+last bit. GitHub Actions runs `test_hopfield.py` on pushes and pull requests.
 
-## the equivalence
+## The equivalence
 
 Modern Hopfield update (Ramsauer et al. 2020):
 
@@ -25,10 +25,10 @@ $$
 
 Same expression under $K = V = X$, $Q = \mathbf{s}_t$, $\beta = 1/\sqrt{d}$. A
 Transformer head retrieving from its context is performing one step of Hopfield
-fixed-point iteration: the stored memories are the keys and values, the query
-is the query.
+fixed-point iteration: the stored memories serve as both keys and values, and
+the current state serves as the query.
 
-## the code
+## The code
 
 All in `hopfield.py`:
 
@@ -40,15 +40,16 @@ All in `hopfield.py`:
 Both update rules are just `jax.grad` of an energy, batching is `vmap`, and
 `jit` compiles the lot. That is the whole reason it is in JAX.
 
-## run
+## Run
 
 ```bash
 pip install -r requirements.txt
-pytest                        # check the equivalence
+pip install pytest
+pytest                        # run the tests, including the equivalence check
 jupyter notebook demo.ipynb   # reproduce the figures
 ```
 
-## references
+## References
 
 - Hopfield (1982). *Neural networks and physical systems with emergent
   collective computational abilities.* PNAS 79(8).
